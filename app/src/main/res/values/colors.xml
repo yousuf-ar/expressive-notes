@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher icon background: Expressive violet -->
+    <color name="launcher_background">#5B54C9</color>
+    <!-- Window background matches the light expressive surface to avoid a white flash -->
+    <color name="window_background">#FDF8F4</color>
+</resources>
