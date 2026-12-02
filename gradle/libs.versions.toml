@@ -1,7 +1,7 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.2.21"
-ksp = "2.2.21-2.0.5"
+ksp = "2.3.14"
 coreKtx = "1.17.0"
 lifecycle = "2.9.4"
 activityCompose = "1.11.0"
@@ -29,7 +29,9 @@ androidx-room-compiler = { group = "androidx.room", name = "room-compiler", vers
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
-# Compose compiler plugin (KGP-attached, version aligned with kotlin-android).
+# Compose compiler plugin. With AGP 9 built-in Kotlin there is no kotlin-android
+# plugin; declaring this KGP-attached plugin pins the Kotlin Gradle plugin
+# version for the whole build (see docs: migrate-to-built-in-kotlin).
+# KSP 2.3.x is independent of the Kotlin version and supports built-in Kotlin.
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
