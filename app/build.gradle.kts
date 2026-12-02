@@ -1,15 +1,13 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.expressivenotes.app"
-    compileSdk = 36
+    // Compose 1.13 / material3 1.5.0 require compiling against API 37.
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.expressivenotes.app"
@@ -51,12 +49,6 @@ android {
         // Keep CI builds deterministic: lint findings must not fail the release build.
         checkReleaseBuilds = false
         abortOnError = false
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
