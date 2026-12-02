@@ -71,7 +71,7 @@ jobs:
             A full-featured note-taking app built with **Material 3 Expressive** and **Dynamic Colors**.
 
             ### Install
-            1. Download `ExpressiveNotes-v${{ github.ref_name }}.apk` below.
+            1. Download `ExpressiveNotes-${{ github.ref_name }}.apk` below.
             2. Open the APK on any Android 8.0+ device and allow installing from this source.
             3. On Android 12+ the app automatically adopts your wallpaper-based Dynamic Color scheme.
 
