@@ -179,16 +179,18 @@ M3 Expressive launched with **fourteen new or updated components**, each with
 
 ## 6. Jetpack Compose implementation guide
 
-### 6.1 Toolchain (verified December 2026)
+### 6.1 Toolchain (verified December 2026, proven in CI)
 
 | Artifact | Version | Note |
 | --- | --- | --- |
 | `androidx.compose:compose-bom` | **2026.11.01** | Latest stable BOM |
 | `androidx.compose.material3:material3` | **1.5.0** | Stable Expressive set (18 Nov 2026); KMP artifact (minSdk 24) |
-| `androidx.compose.ui:ui` | 1.13.0 | Requires Kotlin 2.2 ("Libraries now target Kotlin 2.2 and require kotlinc 2.2") |
+| `androidx.compose.ui:ui` | 1.13.0 | Requires Kotlin 2.2 and **compileSdk 37.1** (enforced via AAR metadata) |
 | `androidx.compose.material:material-icons-extended` | 1.7.8 | Mapped by the BOM |
-| Kotlin | 2.2.21 | With `org.jetbrains.kotlin.plugin.compose` (same version) |
-| Room | 2.8.5 | Latest stable; KSP 2.2.21-2.0.5 |
+| Kotlin | 2.2.21 | Pinned through `org.jetbrains.kotlin.plugin.compose` |
+| AGP | 9.5.3 | **Built-in Kotlin** (no `kotlin-android` plugin); requires Gradle 9.6.0, JDK 17 |
+| Gradle | 9.6.0 | Wrapper distribution |
+| Room | 2.8.5 | Latest stable; **KSP 2.3.14** (independent of Kotlin version, supports AGP 9 built-in Kotlin) |
 
 ### 6.2 Core APIs
 
@@ -291,9 +293,9 @@ text field, and destructive actions remain behind explicit icon buttons.
 | 2025 | Compose material3 1.4 line stabilizes core Expressive APIs |
 | May 2026 | "Material Android is Compose-first" — stable Expressive components prioritized for Compose |
 | Sep 2026 | Room 2.8.5 stable |
-| Oct 2026 | AGP 9.5 line; Android 17 era tooling |
-| **18 Nov 2026** | **material3 1.5.0 stable** — expressive components production-ready; Compose ui 1.13.0 (Kotlin 2.2 required) |
-| Dec 2026 | Expressive Notes v1.0 built on BOM 2026.11.01 |
+| Oct 2026 | AGP 9.5 line; Android 17 era tooling; SDK minor versions (37.1) enforced by Compose AAR metadata |
+| **18 Nov 2026** | **material3 1.5.0 stable** — expressive components production-ready; Compose ui 1.13.0 (Kotlin 2.2 + compileSdk 37.1 required) |
+| Dec 2026 | Expressive Notes v1.0 built on BOM 2026.11.01 with AGP 9.5.3 built-in Kotlin + KSP 2.3.14 |
 
 ---
 

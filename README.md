@@ -44,7 +44,7 @@ Read the full study behind these choices in
 | Theming | Material 3 Expressive, MotionScheme, Dynamic Color (API 31+) |
 | Architecture | MVVM (`AndroidViewModel` + Kotlin `Flow`/`StateFlow`) |
 | Persistence | Room 2.8.5 (KSP) |
-| Build | Gradle 8.14.3, AGP 8.13.2, Kotlin 2.2.21, JDK 17 |
+| Build | Gradle 9.6.0, AGP 9.5.3 (built-in Kotlin), Kotlin 2.2.21, JDK 17 |
 | SDK | `minSdk 26` (Android 8.0), `targetSdk 36` |
 
 ## Project structure
