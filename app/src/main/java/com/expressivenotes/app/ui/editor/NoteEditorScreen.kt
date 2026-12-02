@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+
 package com.expressivenotes.app.ui.editor
 
 import androidx.activity.compose.BackHandler
@@ -60,7 +62,6 @@ private val swatchShapes = listOf(
     MaterialShapes.Clover8Leaf,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteEditorScreen(
     viewModel: NotesViewModel,

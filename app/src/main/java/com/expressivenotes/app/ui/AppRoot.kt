@@ -12,6 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.expressivenotes.app.ui.editor.NoteEditorScreen
+import com.expressivenotes.app.ui.notes.NotesListScreen
 
 /** Sentinel id used when composing a brand-new note. */
 private const val NEW_NOTE_ID = -1L
