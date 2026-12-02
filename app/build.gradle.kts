@@ -6,8 +6,9 @@ plugins {
 
 android {
     namespace = "com.expressivenotes.app"
-    // Compose 1.13 / material3 1.5.0 require compiling against API 37.
+    // Compose 1.13 / material3 1.5.0 require compiling against API 37.1.
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "com.expressivenotes.app"
