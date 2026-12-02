@@ -41,7 +41,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
-import java.text.DateFormat
+import android.text.format.DateFormat
 
 /**
  * Reminder picker sheet: quick presets, a Material date picker and a

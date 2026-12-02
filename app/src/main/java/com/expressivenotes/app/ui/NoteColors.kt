@@ -32,6 +32,7 @@ fun noteColors(index: Int): Pair<Color, Color> {
  * The six expressive shapes used as color swatches — each color index gets
  * its own cookie from the Material shape library (shape morphing + color).
  */
+@Composable
 fun swatchShape(index: Int): Shape = when (((index % 6) + 6) % 6) {
     1 -> MaterialShapes.Cookie6Sided
     2 -> MaterialShapes.Cookie12Sided

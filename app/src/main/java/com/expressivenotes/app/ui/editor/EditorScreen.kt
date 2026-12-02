@@ -16,7 +16,7 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -350,7 +350,7 @@ fun EditorScreen(
                             onClick = {
                                 editorMenuOpen = false
                                 val send = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
+                                    this.type = "text/plain"
                                     putExtra(Intent.EXTRA_TEXT, viewModel.buildShareText())
                                 }
                                 context.startActivity(Intent.createChooser(send, "Share note"))
