@@ -1,0 +1,85 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build APKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: expressive-notes-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: expressive-notes-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: expressive-notes-release-apk
+          path: dist
+
+      - name: Rename APK with version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mv dist/app-release.apk "dist/ExpressiveNotes-v${VERSION}.apk"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Expressive Notes ${{ github.ref_name }}"
+          body: |
+            ## Expressive Notes ${{ github.ref_name }}
+
+            A note-taking app built with **Material 3 Expressive** and **Dynamic Colors**.
+
+            ### Install
+            1. Download `ExpressiveNotes-v${{ github.ref_name }}.apk` below.
+            2. Open the APK on any Android 8.0+ device and allow installing from this source.
+            3. On Android 12+ the app automatically adopts your wallpaper-based Dynamic Color scheme.
+
+            ### Highlights
+            - Material 3 Expressive: flexible top app bar, floating toolbar with vibrant FAB, expressive loading indicator, 35-shape Material shape library
+            - Dynamic Color (Material You) on Android 12+, violet + coral expressive palette below
+            - Room database, pinned notes, live search, six adaptive color tags
+
+            See [docs/MATERIAL_3_EXPRESSIVE_RESEARCH.md](https://github.com/${{ github.repository }}/blob/main/docs/MATERIAL_3_EXPRESSIVE_RESEARCH.md) for the full research.
+          generate_release_notes: true
+          files: dist/*.apk
