@@ -358,3 +358,37 @@ All URLs verified during this research (December 2026):
     (minSdk 24, depends on `graphics-shapes`), `material3-1.5.0-versionMetadata.json`
     (API-level map confirming every Expressive API and all 35 `MaterialShapes`
     entries), `compose-bom-2026.11.01.pom`.
+
+---
+
+## Appendix — v2.0 feature architecture (December 2026)
+
+v1.0 proved the expressive foundation; v2.0 builds a complete notes app on
+top of it. The mapping below documents how each new feature is realized and
+which expressive primitives it leans on.
+
+### Feature-to-implementation map
+
+| Feature | Implementation | Expressive angle |
+| --- | --- | --- |
+| Archive & Trash (30-day purge) | `Note.archived/trashed/trashedAt` columns; drawer sections; undo snackbars | Section-aware empty states; selection top bar swaps contextually |
+| Tags (many-to-many) | `tags` + `note_tag_cross_ref` tables; filter chips + drawer | Tag dots use the six-cookie `MaterialShapes` swatch set |
+| Checklists | `checklist_items` table; text↔list conversion keeps content | Expressive motion on list↔text `AnimatedContent` switches |
+| Voice notes | `MediaRecorder` (AAC/M4A) into app-private storage; `MediaPlayer` playback | Pulsing-scale recording indicator; `LoadingIndicator` while DB loads |
+| Hand-drawn notes | Compose `Canvas` freehand capture → `android.graphics` PNG rasterization | Full-screen pad, cookie-shaped color swatches |
+| Alarms/reminders | `AlarmManager` exact (or 10-min-window fallback when SCHEDULE_EXACT_ALARM is denied); `ReminderReceiver` notification with Snooze/Done; `BootReceiver` re-arm; Material `DatePicker`+`TimePicker` sheet | `AlarmOn/AlarmAdd` top-bar state, reminder chips on cards |
+| Search | In-memory filter across title/body/items/tags over a `NoteWithDetails` Flow | Persistent rounded search field directly under the flexible app bar |
+| Sort modes | Modified / Created / Title / Color / Manual comparators in `HomeViewModel` | Sort picker lives in the app-bar overflow menu |
+| Manual sort | Dedicated reorder screen: `LazyListState.layoutInfo`-based drag with long-press handles, live swap + midpoint math, persisted `sortOrder` | Pinned notes rendered as static top rows |
+| Hold-to-select | `combinedClickable` long-press → selection set; per-section bulk actions (pin/archive/trash/restore/delete-forever/color/tags) | Selected cards gain primary border + check badge |
+
+### Schema migration (v1 → v2)
+
+The shipped v1.0 database is migrated, never destroyed: six columns are added
+to `notes` (`type`, `archived`, `trashed`, `trashedAt`, `reminderAt`,
+`sortOrder` — all `INTEGER NOT NULL DEFAULT 0`, mirrored by `@ColumnInfo`
+defaults so Room validation passes), and the `tags`, `checklist_items`,
+`attachments` and `note_tag_cross_ref` tables are created. Attachment bytes
+(voice `.m4a`, drawing `.png`) live in the app-private attachments directory;
+only file names are stored in the database, and every delete path (note
+discard, delete-forever, trash purge) removes the corresponding files.

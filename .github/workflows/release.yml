@@ -68,7 +68,7 @@ jobs:
           body: |
             ## Expressive Notes ${{ github.ref_name }}
 
-            A note-taking app built with **Material 3 Expressive** and **Dynamic Colors**.
+            A full-featured note-taking app built with **Material 3 Expressive** and **Dynamic Colors**.
 
             ### Install
             1. Download `ExpressiveNotes-v${{ github.ref_name }}.apk` below.
@@ -76,9 +76,15 @@ jobs:
             3. On Android 12+ the app automatically adopts your wallpaper-based Dynamic Color scheme.
 
             ### Highlights
-            - Material 3 Expressive: flexible top app bar, floating toolbar with vibrant FAB, expressive loading indicator, 35-shape Material shape library
+            - Text notes + checklists, six adaptive color tags, pin, share, duplicate
+            - Archive, trash with restore & 30-day auto-purge, undo snackbars
+            - Tags (create/assign/filter), live search across titles, checklists and tags
+            - Five sort modes including drag-to-reorder manual sorting
+            - Hold-to-select multi-select with bulk pin/archive/trash/color/tag actions
+            - Voice notes (record & playback) and hand-drawn sketches on every note
+            - Note reminders via alarms: date/time picker, notifications with snooze, reboot-safe
+            - Material 3 Expressive: flexible top app bar, floating toolbars with vibrant FAB, shape-morphing loading indicator, 35-shape Material shape library
             - Dynamic Color (Material You) on Android 12+, violet + coral expressive palette below
-            - Room database, pinned notes, live search, six adaptive color tags
 
             See [docs/MATERIAL_3_EXPRESSIVE_RESEARCH.md](https://github.com/${{ github.repository }}/blob/main/docs/MATERIAL_3_EXPRESSIVE_RESEARCH.md) for the full research.
           generate_release_notes: true
