@@ -347,7 +347,7 @@ class EditorViewModel(
         NotesDatabase.get(context).withTransaction {
             dao.deleteItemsFor(noteId)
             dao.deleteRefsForNote(noteId)
-            dao.deleteAttachmentsFor(noteId)
+            dao.deleteAttachmentsForNotes(listOf(noteId))
             dao.deleteNotesByIds(listOf(noteId))
         }
         attachmentsToDelete.forEach { Attachments.delete(context, it.fileName) }

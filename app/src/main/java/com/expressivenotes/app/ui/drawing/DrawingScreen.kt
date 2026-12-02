@@ -193,7 +193,7 @@ fun DrawingScreen(
                                 currentPoints.clear()
                             },
                             onDragCancel = { currentPoints.clear() },
-                            onDragChange = { change, _ ->
+                            onDrag = { change, _ ->
                                 change.consume()
                                 currentPoints.add(change.position)
                             },

@@ -3,6 +3,7 @@ package com.expressivenotes.app.data
 import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Entity
+import androidx.room.Junction
 import androidx.room.PrimaryKey
 import androidx.room.Relation
 
@@ -90,7 +91,15 @@ data class NoteTagCrossRef(
 /** A note together with its tags, checklist items and attachments. */
 data class NoteWithDetails(
     @Embedded val note: Note,
-    @Relation(parentColumn = "id", entityColumn = "noteId")
+    @Relation(
+        parentColumn = "id",
+        entityColumn = "id",
+        associateBy = Junction(
+            value = NoteTagCrossRef::class,
+            parentColumn = "noteId",
+            entityColumn = "tagId",
+        ),
+    )
     val tags: List<Tag>,
     @Relation(parentColumn = "id", entityColumn = "noteId")
     val items: List<ChecklistItem>,
